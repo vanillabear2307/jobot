@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Progress &amp; Applied — JobBot{% endblock %}
+{% block content %}
+<div class="tabs">
+  <button class="tab-btn active" data-tab="pipeline" type="button">Pipeline</button>
+  <button class="tab-btn" data-tab="applied" type="button">Applied</button>
+</div>
+
+<section id="tab-pipeline" class="tab-panel active">
+  <div id="summary-cards" class="cards-grid"></div>
+
+  <div id="needs-attention-panel" class="panel hidden">
+    <div class="panel-header">
+      <h2>Needs attention</h2>
+    </div>
+    <div id="needs-attention-list" class="attention-list"></div>
+  </div>
+
+  <div class="toolbar">
+    <select id="pipe-filter-status">
+      <option value="">All statuses</option>
+      <option value="RAW">RAW</option>
+      <option value="PARSED">PARSED</option>
+      <option value="NEEDS_ROLE">NEEDS_ROLE</option>
+      <option value="MATCHED">MATCHED</option>
+      <option value="READY">READY</option>
+      <option value="APPLIED">APPLIED</option>
+      <option value="SKIPPED">SKIPPED</option>
+      <option value="FAILED">FAILED</option>
+    </select>
+    <select id="pipe-filter-source">
+      <option value="">All sources</option>
+      <option value="TELEGRAM_BOT">TELEGRAM_BOT</option>
+      <option value="THEIRSTACK">THEIRSTACK</option>
+      <option value="ATS_FEED">ATS_FEED</option>
+      <option value="LINKEDIN">LINKEDIN</option>
+      <option value="NAUKRI">NAUKRI</option>
+    </select>
+    <input id="pipe-search" type="search" placeholder="Search company or role...">
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Company</th>
+          <th>Role</th>
+          <th>Source</th>
+          <th>Score</th>
+          <th>Action</th>
+          <th>Status</th>
+          <th>Form State</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody id="pipeline-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="tab-applied" class="tab-panel">
+  <div class="toolbar">
+    <button id="btn-due-filter" class="btn btn-secondary" type="button">Follow-up due (<span id="due-count-badge">0</span>)</button>
+    <select id="app-filter-status">
+      <option value="">All statuses</option>
+      <option value="CONFIRMED">CONFIRMED</option>
+      <option value="SUBMITTED">SUBMITTED</option>
+      <option value="UNCONFIRMED">UNCONFIRMED</option>
+      <option value="SENT">SENT</option>
+      <option value="FAILED">FAILED</option>
+    </select>
+    <select id="app-filter-type">
+      <option value="">All types</option>
+      <option value="FORM">FORM</option>
+      <option value="EMAIL">EMAIL</option>
+      <option value="BOTH">BOTH</option>
+      <option value="PORTAL_APPLY">PORTAL_APPLY</option>
+    </select>
+    <select id="app-filter-source">
+      <option value="">All sources</option>
+      <option value="TELEGRAM_BOT">TELEGRAM_BOT</option>
+      <option value="THEIRSTACK">THEIRSTACK</option>
+      <option value="ATS_FEED">ATS_FEED</option>
+      <option value="LINKEDIN">LINKEDIN</option>
+      <option value="NAUKRI">NAUKRI</option>
+    </select>
+    <select id="app-filter-reply">
+      <option value="">All replies</option>
+      <option value="NONE">NONE</option>
+      <option value="ACK">ACK</option>
+      <option value="REPLIED">REPLIED</option>
+      <option value="INTERVIEW">INTERVIEW</option>
+      <option value="OFFER">OFFER</option>
+      <option value="REJECTED">REJECTED</option>
+      <option value="GHOSTED">GHOSTED</option>
+    </select>
+    <input id="app-search" type="search" placeholder="Search applied...">
+    <a id="btn-export-csv" class="btn btn-secondary" href="/api/applied/export.csv">Export CSV</a>
+    <a id="btn-export-xlsx" class="btn btn-secondary" href="/api/applied/export.xlsx">Export XLSX</a>
+  </div>
+
+  <div id="applied-grid-wrap" class="sheet-wrap" tabindex="0">
+    <table id="applied-grid" class="sheet-table">
+      <thead>
+        <tr>
+          <th class="col-freeze-1" data-sort="id">#</th>
+          <th data-sort="applied_at">Applied at</th>
+          <th class="col-freeze-2" data-sort="company">Company</th>
+          <th class="col-freeze-3" data-sort="role_title">Role</th>
+          <th>Source</th>
+          <th>Apply type</th>
+          <th data-sort="status">Status</th>
+          <th data-sort="days_since">Days</th>
+          <th data-sort="reply_status">Reply</th>
+          <th>Follow-up</th>
+          <th data-sort="faiss_score">Score</th>
+          <th>Resume</th>
+          <th>Projects</th>
+          <th>Recruiter</th>
+          <th>Job link</th>
+          <th>Evidence</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="applied-tbody"></tbody>
+    </table>
+  </div>
+
+  <div id="applied-footer" class="sheet-footer muted"></div>
+</section>
+
+<div id="row-context-menu" class="context-menu hidden">
+  <button data-action="snooze3" type="button">Snooze 3d</button>
+  <button data-action="snooze7" type="button">Snooze 7d</button>
+  <button data-action="mark-replied" type="button">Mark replied</button>
+  <button data-action="mark-rejected" type="button">Mark rejected</button>
+  <button data-action="draft-followup" type="button">Draft follow-up</button>
+  <button data-action="delete" class="danger" type="button">Delete</button>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/progress.js"></script>
+{% endblock %}

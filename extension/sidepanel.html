@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JobBot Side Panel</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 12px; font-size: 13px; color: #0f172a; }
+    h2 { margin: 0 0 8px; font-size: 15px; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    button { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; cursor: pointer; font-weight: 600; }
+    button.primary { background: #2563eb; color: #fff; border-color: #2563eb; flex: 1; }
+    button.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .banner { padding: 8px; border-radius: 5px; background: #fef3c7; border: 1px solid #fcd34d; margin-bottom: 10px; }
+    .banner-error { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+    .banner-ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .hidden { display: none; }
+    .queue-item { padding: 8px; border: 1px solid #e2e8f0; border-radius: 5px; margin-bottom: 6px; }
+    input { width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; margin-bottom: 6px; }
+    details { margin-bottom: 10px; border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px 8px; }
+    summary { cursor: pointer; font-weight: 500; color: #475569; }
+  </style>
+</head>
+<body>
+  <h2>JobBot Runner</h2>
+  <div id="status-banner" class="banner hidden"></div>
+  <div id="already-applied-banner" class="banner hidden"></div>
+
+  <div class="row">
+    <button id="btn-run-all" class="primary" type="button">Run</button>
+    <button id="btn-stop" class="danger" type="button">Stop</button>
+  </div>
+
+  <details>
+    <summary>Token &amp; Manual Controls</summary>
+    <div class="row" style="margin-top:8px;">
+      <input id="ext-token-input" type="password" placeholder="Paste EXTENSION_TOKEN once">
+      <button id="btn-save-token" type="button">Save Token</button>
+    </div>
+    <div class="row">
+      <button class="chip" data-role="SDE" type="button">[SDE]</button>
+      <button class="chip" data-role="Backend" type="button">[Backend]</button>
+      <button class="chip" data-role="Data Analyst" type="button">[Data Analyst]</button>
+      <button class="chip" data-role="PM" type="button">[PM]</button>
+      <button class="chip" data-role="" type="button">[Top 2 Default]</button>
+    </div>
+    <div class="row">
+      <button id="btn-ingest-fill" type="button">Ingest &amp; Fill</button>
+      <button id="btn-mark-applied" type="button">Mark Applied</button>
+    </div>
+  </details>
+
+  <div class="row">
+    <a href="http://127.0.0.1:8000/dashboard/progress" target="_blank">Open Dashboard</a>
+  </div>
+
+  <h2>Queue</h2>
+  <div id="queue-list"></div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

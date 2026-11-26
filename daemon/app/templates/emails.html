@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Email Approval Queue — JobBot{% endblock %}
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <h1>Email Approval Queue</h1>
+    <div class="toolbar-inline">
+      <span id="email-selection-counter" class="mono muted">0 of 0 selected</span>
+      <button id="btn-select-all" class="btn btn-secondary" type="button">Select all</button>
+      <button id="btn-deselect-all" class="btn btn-secondary" type="button">Deselect all</button>
+      <button id="btn-send-selected" class="btn btn-primary" type="button">Send selected</button>
+      <button id="btn-reject-selected" class="btn btn-danger" type="button">Reject selected</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Company</th>
+          <th>Role</th>
+          <th>Recipient</th>
+          <th>Subject</th>
+          <th>Score</th>
+          <th>PDF</th>
+          <th>Queued</th>
+          <th>State</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="emails-tbody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/emails.js"></script>
+{% endblock %}

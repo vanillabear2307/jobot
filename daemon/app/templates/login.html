@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobBot Login</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <h1>JobBot Dashboard</h1>
+    <p class="muted">Enter your <code>DASHBOARD_TOKEN</code> from <code>.env</code>.</p>
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="/login">
+      <label for="token">Dashboard Token</label>
+      <input id="token" name="token" type="password" required autofocus>
+      <button type="submit" class="btn btn-primary full-width">Sign In</button>
+    </form>
+  </div>
+</body>
+</html>

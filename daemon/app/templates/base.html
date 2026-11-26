@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}JobBot Dashboard{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand">JobBot</span>
+      <nav class="nav">
+        <a href="/dashboard/progress" class="nav-link {% if active_page == 'progress' %}active{% endif %}">Progress</a>
+        <a href="/dashboard/emails" class="nav-link {% if active_page == 'emails' %}active{% endif %}">Emails</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <span id="runner-status-pill" class="pill pill-idle">Loading...</span>
+      <span id="runner-caps" class="mono muted"></span>
+      <button id="btn-run-scout" class="btn btn-secondary" type="button">Run scout now</button>
+      <button id="btn-open-settings" class="btn btn-secondary" type="button">Settings</button>
+      <button id="btn-clear-db" class="btn btn-danger" type="button">Clear DB</button>
+      <button id="btn-toggle-pause" class="btn btn-warning" type="button">Pause</button>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <aside id="settings-drawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Settings</h2>
+      <button id="btn-close-settings" class="btn btn-secondary" type="button">Close</button>
+    </div>
+    <form id="settings-form" class="drawer-body"></form>
+    <div class="drawer-footer">
+      <span id="settings-status" class="muted"></span>
+      <button id="btn-save-settings" class="btn btn-primary" type="button">Save Settings</button>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

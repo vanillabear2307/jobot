@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local state
+daemon/.env
+daemon/data/jobs.db*
+daemon/data/master_resume.json
+daemon/data/chrome_profile/
+daemon/data/resumes/staging/
+daemon/data/resumes/applied/
+daemon/data/evidence/
+cookies.txt
+CHAT_HANDOFF.md

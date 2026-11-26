@@ -1,0 +1,51 @@
+{
+  "greenhouse": [
+    {
+      "company": "Example Greenhouse Corp",
+      "slug": "examplecorp",
+      "enabled": false
+    }
+  ],
+  "lever": [
+    {
+      "company": "Example Lever Labs",
+      "slug": "examplelabs",
+      "enabled": false
+    }
+  ],
+  "ashby": [
+    {
+      "company": "Example Ashby AI",
+      "slug": "exampleai",
+      "enabled": false
+    }
+  ],
+  "role_keywords": [
+    "software engineer",
+    "software developer",
+    "sde",
+    "backend",
+    "full stack",
+    "fullstack",
+    "frontend",
+    "data analyst",
+    "data engineer",
+    "machine learning",
+    "product manager",
+    "associate",
+    "new grad",
+    "intern"
+  ],
+  "negative_title_keywords": [
+    "senior",
+    "sr.",
+    "staff",
+    "principal",
+    "lead",
+    "manager",
+    "director",
+    "vp",
+    "head of",
+    "architect"
+  ]
+}

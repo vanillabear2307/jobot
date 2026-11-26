@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "JobBot Application Automator",
+  "version": "1.0.0",
+  "description": "Local-daemon-assisted job application autofill and queue runner.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqBUHtV4cT0RFjEO4Pmi4s6/MYGfCJUZ8pRHhBxBFnE0XMJLXGec9j8n2qm3NDOd9LHm4zWhEIGnW1AFdQSdOlnzyQosGt8TvfhctqtoNcPs1CHAft7IG6KzPKJaUvZc9DzLjA/+X6Fx1BBTHL23bJEtgjKGcl0DJObGQca0ykA8oJHm0fbJZibIZwLlbAAOq2pfNmaGtCUw49esYAOmoONJqgM2nH05IPwob5WwdAmaCBweZ+ABd2HXR0jgPPoaXFzv1zeSUG2A33N+V9SPOV6p1qpX067wYZ/qslQZPajBcGHDyRhS0HXf5SK+opjHur+W4dRfrbNVG0KomlvvCwwIDAQAB",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open JobBot Side Panel"
+  }
+}

@@ -1,0 +1,131 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape \VAR{contact.name | latex}} \\ \vspace{1pt}
+    \small \VAR{contact.phone | latex} $|$
+    \href{mailto:\VAR{contact.email}}{\underline{\VAR{contact.email | latex}}}
+    \BLOCK{if contact.linkedin} $|$ \href{\VAR{contact.linkedin}}{\underline{LinkedIn}}\BLOCK{endif}
+    \BLOCK{if contact.github} $|$ \href{\VAR{contact.github}}{\underline{GitHub}}\BLOCK{endif}
+    \BLOCK{if contact.portfolio} $|$ \href{\VAR{contact.portfolio}}{\underline{Portfolio}}\BLOCK{endif}
+\end{center}
+
+%-----------EDUCATION-----------
+\BLOCK{if education}
+\section{Education}
+  \resumeSubHeadingListStart
+  \BLOCK{for edu in education}
+    \resumeSubheading
+      {\VAR{edu.institution | latex}}{\VAR{edu.location | latex}}
+      {\VAR{edu.degree | latex}\BLOCK{if edu.gpa} (GPA: \VAR{edu.gpa | latex})\BLOCK{endif}}{\VAR{edu.dates | latex}}
+  \BLOCK{endfor}
+  \resumeSubHeadingListEnd
+\BLOCK{endif}
+
+%-----------EXPERIENCE-----------
+\BLOCK{if experience}
+\section{Experience}
+  \resumeSubHeadingListStart
+  \BLOCK{for exp in experience}
+    \resumeSubheading
+      {\VAR{exp.role | latex}}{\VAR{exp.dates | latex}}
+      {\VAR{exp.company | latex}}{\VAR{exp.location | latex}}
+      \resumeItemListStart
+      \BLOCK{for bullet in exp.bullets}
+        \resumeItem{\VAR{bullet | latex}}
+      \BLOCK{endfor}
+      \resumeItemListEnd
+  \BLOCK{endfor}
+  \resumeSubHeadingListEnd
+\BLOCK{endif}
+
+%-----------PROJECTS-----------
+\BLOCK{if projects}
+\section{Projects}
+    \resumeSubHeadingListStart
+    \BLOCK{for proj in projects}
+      \resumeProjectHeading
+          {\textbf{\VAR{proj.name | latex}} $|$ \emph{\VAR{proj.tech_stack | latex}}}{\VAR{proj.dates | latex}}
+          \resumeItemListStart
+          \BLOCK{for bullet in proj.bullets}
+            \resumeItem{\VAR{bullet | latex}}
+          \BLOCK{endfor}
+          \resumeItemListEnd
+    \BLOCK{endfor}
+    \resumeSubHeadingListEnd
+\BLOCK{endif}
+
+%-----------TECHNICAL SKILLS-----------
+\BLOCK{if skills}
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+    \BLOCK{for group, items in skills}
+     \textbf{\VAR{group | latex}}{: \VAR{items | join(', ') | latex}} \BLOCK{if not loop.last}\\ \BLOCK{endif}
+    \BLOCK{endfor}
+    }}
+ \end{itemize}
+\BLOCK{endif}
+
+\end{document}
